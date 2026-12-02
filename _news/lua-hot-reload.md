@@ -13,6 +13,8 @@ Start a Lua map from VS Code, change a Wurst function, and save. Compatible edit
 
 Use **WurstScript 2.1.0 or newer**, **Wurst for VS Code 0.12.32 or newer**, and a project with `scriptMode: LUA` in `wurst.build`. We verified the full workflow on Windows with Warcraft III Reforged `3.0.1.24371`. [Compiler release](https://github.com/wurstscript/WurstScript/releases/tag/v2.1.0) · [VS Code extension](https://marketplace.visualstudio.com/items?itemName=peterzeller.wurst)
 
+Put release optimizations on `+` lines in [`wurst_run.args`]({% link _doc/wurstbeginner.md %}#compiler-arguments) so Hot run uses only shared options.
+
 1. In the VS Code Command Palette, run **Wurst: Hot run wurstscript map** and select your map.
 2. Once the single-player game is running, edit a Wurst function that the map calls during play and save the file.
 3. Check the in-game hot-reload message and try the changed behavior. If you've turned off `wurst.hotReloadOnSave`, run **Wurst: Hot reload code** manually.

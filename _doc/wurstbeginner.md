@@ -44,12 +44,41 @@ Let's go through all the files:
 - **/wurst** All files in this folder that end with **.wurst, .jurst, .j** will be parsed as code.
 - **.gitignore** Useful template if you want to make your wurst project a git repo as well
 - **ExampleMap.w3x** An example tft map containing a Bloodmage
-- **wurst_run.args** Defines a set of flags to use when running a map from VSCode
+- **wurst_run.args** Sets [compiler arguments](#compiler-arguments) for running and building the map.
 - **wurst.build** Contains project build information
 - **wurst/Hello.wurst** Demo package
 
 {: .answer}
 *&nbsp;*{: .fa .fa-exclamation-circle} Make sure to always open a .wurst file. Otherwise the vscode plugin might not load.
+
+## Compiler arguments
+
+Put `wurst_run.args` beside `wurst.build`. Write one compiler option per line. Blank lines and lines beginning with `#` are ignored.
+
+| In `wurst_run.args` | VS Code Run | VS Code Hot run | Release build |
+| --- | --- | --- | --- |
+| `-option` | Yes | Yes | Yes |
+| `+option` | | | Yes |
+
+The build converts `+option` to `-option` before passing it to the compiler. This lets you keep local runs easy to debug and enable optimizations for release builds.
+
+```text
+# Shared by run and build
+-runcompiletimefunctions
+-injectobjects
+-stacktraces
+
+# Release builds only
++opt
++inline
++localOptimizations
+```
+
+`-runcompiletimefunctions` runs compile-time Wurst functions such as object generators. `-injectobjects` puts their generated object data into the map. `-stacktraces` adds Wurst call stacks to runtime errors. The last three options enable general optimization, inlining, and local optimizations. This split matches the [downloadable template](https://github.com/wurstscript/wurst-project-template#compiler-options).
+
+VS Code appends the arguments for the selected command after the file options. When invoking the compiler jar with a workspace, the CLI reads the same file and adds the applicable options to its command line. In either case, keep project settings such as the JASS or Lua `scriptMode` in `wurst.build` and avoid providing a second value for the same setting as a compiler flag. Use ordinary `-` flags when typing options directly on the command line.
+
+See the [compiler option definitions](https://github.com/wurstscript/WurstScript/blob/master/de.peeeq.wurstscript/src/main/java/de/peeeq/wurstscript/RunArgs.java) for the full list and flags that require a value. The [Lua hot reload guide]({% link _news/lua-hot-reload.md %}) explains the shared arguments and optimization limits for Hot run.
 
 ## Hello Wurst
 
