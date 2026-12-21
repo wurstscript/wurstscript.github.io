@@ -2309,19 +2309,15 @@ Compiletime expressions have the restriction, that it is not possible to compile
 
 ### Compiletime Migration
 
-Wurst can migrate selected compiletime data into runtime data structures.
-This allows precomputation at compiletime and reuse at runtime.
-
-A practical example is `HashMap`: content prepared during compiletime can be migrated and used ingame at runtime.
-This is useful for lookup tables, pre-generated mappings, and other cached data that should not be recomputed ingame.
-
-Compiletime functions can also prepare global scalar and array values. Their initialized entries are emitted into the generated runtime initialization, so the setup does not have to run again in the map.
+To build a lookup table at compiletime and use it in the game, wrap the constructor in `compiletime(...)`.
+This tells Wurst to keep the map that `buildDamageTable` fills, including its size and entries.
+With a plain `new HashMap<int, int>()`, the game creates a fresh, empty map at startup.
 
 ```wurst
 package Example
 import HashMap
 
-let damageTable = new HashMap<int, int>()
+let damageTable = compiletime(new HashMap<int, int>())
 
 @compiletime function buildDamageTable()
     for i = 1 to 100
@@ -2329,9 +2325,15 @@ let damageTable = new HashMap<int, int>()
 
 function getDamage(int level) returns int
     return damageTable.get(level)
+
+init
+    print(damageTable.size()) // 100
+    print(getDamage(50))      // 2500
 ```
 
-The exact set of migratable values depends on type support, but for supported cases this is a convenient way to move expensive setup work from runtime to compiletime.
+For global scalars and arrays, mark the declaration with `@compiletime` to keep values assigned by a compiletime function.
+Wurst copies these assignments into the generated runtime initialization.
+Calling `put` changes the map without assigning a new value to `damageTable`, so adding `@compiletime` to the declaration alone would still leave the map empty.
 
 ### Execution order
 
