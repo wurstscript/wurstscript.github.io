@@ -511,6 +511,14 @@ header.branding {
 #search-searchbar {
     display: flex;
     justify-content: flex-end;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (min-width: 768px) {
+    header.branding #search-searchbar {
+        max-width: 30vw;
+    }
 }
 
 #search-hits {

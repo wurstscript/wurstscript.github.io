@@ -197,6 +197,13 @@
 
   .why-feature-text {
     min-width: 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .why-feature-text > p:last-of-type {
+    margin-bottom: auto;
   }
 
   .why-feature-text > p {
@@ -209,7 +216,7 @@
 
 .why-feature-shot {
   width: 100%;
-  max-width: 100%;
+  height: auto;
   aspect-ratio: 16 / 7;
   object-fit: cover;
   object-position: left top;
@@ -240,10 +247,9 @@
   }
 
   .cards {
-    display: flex;
-    justify-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
     width: 100%;
-    flex-wrap: wrap;
     gap: 20px;
   }
 
@@ -251,7 +257,7 @@
     display: flex;
     flex-direction: column;
     padding: 0;
-    width: clamp(250px, 31%, 300px);
+    min-width: 0;
     min-height: 220px;
     border-radius: 10px;
     border: 1px solid var(--divider-dark);
@@ -276,7 +282,9 @@
   }
 
   .card-image {
-    height: 150px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
     overflow: hidden;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
@@ -284,28 +292,32 @@
     background-image: linear-gradient(43deg, var(--card-image-grad-start) 0%, var(--card-image-grad-mid) 46%, var(--card-image-grad-end) 100%);
 
     img {
-      width: 100%;     
-      height: 100%;    
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       filter: drop-shadow(2px 2px 4px var(--drop-shadow-color));
     }
   }
 
+  .community-cards .card-image img {
+    object-fit: contain;
+    padding: 24px;
+  }
+
   .card-content {
-    flex: 1;
+    flex: 1 0 auto;
     background-color: var(--smoky-white);
     min-height: 0;
     width: 100%;
     border-bottom-right-radius: 10px;
     border-bottom-left-radius: 10px;
-    white-space: break-spaces;
+    overflow-wrap: anywhere;
     padding: 14px 16px 16px;
     text-align: start;
     display: flex;
     align-items: start;
     flex-direction: column;
-    overflow: hidden;
-    text-overflow: ellipsis;
 
     h3 {
       color: var(--text-color);
@@ -522,11 +534,6 @@
     .name {
       font-size: 42px;
     }
-  }
-
-  .news .card {
-    width: 100%;
-    max-width: 100%;
   }
 
   .why-feature {

@@ -23,8 +23,7 @@
 	<link rel="stylesheet" type="text/css" href="{{ '/assets/plugins/prism/prism.css'                      | prepend: site.baseurl }}">
 
 	<!-- Theme CSS -->
-	<link rel="stylesheet" type="text/css" href="{{ '/assets/css/styles.css'                               | prepend: site.baseurl }}"
-	 id="theme-style">
+	<link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}" id="theme-style">
 
 	{% include meta_properties.html %} {% include google_analytics.html %} {% seo title=false %}
 </head>
