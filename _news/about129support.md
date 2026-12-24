@@ -8,7 +8,7 @@ icon:
 color: green
 author: Frotty
 date: 2018-04-13
-image: /assets/images/empty.png
+image: /assets/images/news/patch-129.webp
 ---
 ------
 ## Patch Compatability

@@ -2,7 +2,7 @@
 title: Lua hot reload for single-player maps
 excerpt: Save a compatible Wurst edit in VS Code and try it in the same running Warcraft III game.
 date: 2026-11-06
-image: /assets/images/news/hot-reload.png
+image: /assets/images/news/lua-hot-reload.webp
 layout: newsarticle
 author: Frotty
 ---
