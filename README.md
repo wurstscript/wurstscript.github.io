@@ -39,6 +39,13 @@ This folder contains the complete source of the WurstScript website, configured 
 
     `bundler exec jekyll serve`
 
+## News
+
+Give each post in `_news` its own cover in `assets/images/news/` and set
+`image` to its site-relative path starting with `/assets/`. Generate a fresh
+illustration if the artwork has appeared before. Jekyll rejects missing covers,
+the blank placeholder and byte-for-byte copies, even under different filenames.
+
 ## Styling
 
 We use Sass as stylesheet language and you can find the files inside the `_sass` folder.

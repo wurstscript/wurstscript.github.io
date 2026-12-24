@@ -2,6 +2,7 @@
 # Site settings
 #
 plugins_dir:
+  - _plugins
   - jekyll-seo-tag
   - jekyll-redirect-from
   - jekyll-sitemap

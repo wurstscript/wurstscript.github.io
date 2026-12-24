@@ -8,7 +8,7 @@ icon:
 color: green
 author: Frotty
 date: 2017-08-30
-image: /assets/images/empty.png
+image: /assets/images/news/hello-wurst.webp
 ---
 ------
 # Hello
