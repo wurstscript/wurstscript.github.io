@@ -122,6 +122,14 @@
   .tagline {
     font-size: clamp(20px, 3vw, 26px);
     color: var(--text-color-secondary);
+    text-wrap: balance;
+  }
+
+  .workflow-intro {
+    max-width: 56ch;
+    margin: 12px 0 0;
+    font-size: 17px;
+    color: var(--text-color-secondary);
   }
 
   .btn {
@@ -225,6 +233,65 @@
   margin-top: 14px;
   border: 1px solid var(--divider-dark);
   border-radius: 6px;
+}
+
+.mapmaking-resources {
+  display: grid;
+  flex-grow: 1;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: 1px solid var(--divider);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 12px 0;
+    color: var(--text-color-secondary);
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  i {
+    flex: none;
+    width: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 18px;
+    background: var(--why-feature-icon-bg);
+    color: var(--why-feature-icon-fg);
+  }
+
+  strong {
+    display: block;
+    color: var(--text-color);
+    font-size: 17px;
+  }
+
+  a:is(:hover, :focus-visible) strong {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.community-resources {
+  width: 100%;
+  margin: 40px 0;
+
+  .mapmaking-resources {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    column-gap: 20px;
+
+    li {
+      border-top: 1px solid var(--divider-dark);
+    }
+  }
 }
 
 .ais-Highlight {
@@ -531,6 +598,10 @@
 
     > div:first-child {
       text-align: center;
+    }
+
+    .workflow-intro {
+      margin-inline: auto;
     }
 
     .name {

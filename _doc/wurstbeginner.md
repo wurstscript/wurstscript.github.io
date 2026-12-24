@@ -285,7 +285,7 @@ buildMapData:
 
 When you run `F1` -> `Wurst: Build Wurst Map`, the output mapfile is generated into the `/_build` folder using that build data plus your compiled code.
 
-The map in `_build/` is the one you share with players. If you want to make it harder for others to modify and repackage your map without permission, consider [W3Protect](https://w3protect.eu/). Test the protected copy before you publish it.
+The map in `_build/` is the one you share with players. If you want to make it harder for others to modify and repackage your map without permission, consider [W3Protect](https://w3protect.eu/).
 
 Running from the run button works similarly, but uses a temporary run map (`WurstRunMap.w3x`) and starts Warcraft III with the proper run arguments for quick testing.
 

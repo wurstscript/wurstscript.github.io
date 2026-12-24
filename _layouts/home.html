@@ -22,7 +22,8 @@ layout: compress
 			<div class="greeting">
 				<div>
 					<h1 class="name">WurstScript</h1>
-					<div class="tagline">A Warcraft III-first language and toolchain for serious map projects.</div>
+					<div class="tagline">Build Warcraft III maps for classic patches and Reforged.</div>
+					<p class="workflow-intro">Write Wurst by hand or with an AI coding agent. Compile to Jass for any supported patch, or choose Lua for Reforged.</p>
 					<a class="btn btn-primary" href="/start">Get Started</a>
 				</div>
 				<div class="img-container">
@@ -52,14 +53,14 @@ layout: compress
 			<div class="why-wurst">
 				<h2 class="title">Why choose WurstScript?</h2>
 
-				<p class="why-intro">WurstScript is a programming language and toolkit for Warcraft III map development, with tools for object data, assets, builds, and tests.</p>
+				<p class="why-intro">WurstScript is an open-source programming language for Warcraft III. Write your map’s logic in Wurst and keep using the World Editor for terrain and scenery.</p>
 
 				<div class="why-feature-stack">
 					<article class="why-feature">
 						<div class="why-feature-text">
-							<p class="why-feature-key">WC3-first</p>
-							<h3>Made for map projects</h3>
-							<p>Map formats, object data, assets, builds, tests, and editor actions are part of the free open source toolchain.</p>
+							<p class="why-feature-key">Patch support</p>
+							<h3>Build for the patch your players use</h3>
+							<p><a href="{% link _doc/start.md %}#target-a-warcraft-iii-patch">Choose a Warcraft III patch</a> and Grill downloads the matching game definitions and standard library.</p>
 							<img class="why-feature-shot" src="/assets/images/blog/bestof6/vscodeicons.png" alt="Wurst project structure in VS Code">
 						</div>
 					</article>
@@ -67,8 +68,8 @@ layout: compress
 					<article class="why-feature">
 						<div class="why-feature-text">
 							<p class="why-feature-key">Language</p>
-							<h3>Modern code, WC3 output</h3>
-							<p>Use types, packages, classes, closures, and extension methods while compiling to Jass or Lua.</p>
+							<h3>Compile to Jass or Lua</h3>
+							<p>Use classes, closures and extension methods in Wurst. <a href="{% link _doc/features/backends.md %}">Choose the output language</a> in your project settings.</p>
 							<img class="why-feature-shot" src="/assets/images/blog/bestof4/runTestVS.png" alt="Wurst code and commands in VS Code">
 						</div>
 					</article>
@@ -76,8 +77,8 @@ layout: compress
 					<article class="why-feature">
 						<div class="why-feature-text">
 							<p class="why-feature-key">Object data</p>
-							<h3>Generate editor work</h3>
-							<p>Create abilities, units, items, upgrades, and other object edits from source-controlled code.</p>
+							<h3>Define objects in code</h3>
+							<p>Create abilities, units, items and upgrades in Wurst and track their changes alongside your scripts in version control.</p>
 							<img class="why-feature-shot" src="/assets/images/whywurst/wurst-objgen.png" alt="Warcraft III spell created with Wurst">
 						</div>
 					</article>
@@ -85,8 +86,8 @@ layout: compress
 					<article class="why-feature">
 						<div class="why-feature-text">
 							<p class="why-feature-key">AI support</p>
-							<h3>Let agents build map objects</h3>
-							<p>Because object data is generated from Wurst code, AI coding agents can easily create and update Warcraft III abilities, units, items, and upgrades in your project. <a href="/features/agents.html">Learn about AI agent support.</a></p>
+							<h3>Work with a coding agent</h3>
+							<p>Grill can <a href="{% link _doc/features/agents.md %}">generate an AGENTS.md file</a> so your agent knows how to edit map objects, check code and run tests.</p>
 							<img class="why-feature-shot" src="/assets/images/news/wurst-ai-thumb.webp" alt="WurstScript AI agent support" width="768" height="370" loading="lazy" decoding="async">
 						</div>
 					</article>
@@ -94,11 +95,16 @@ layout: compress
 					<article class="why-feature">
 						<div class="why-feature-text">
 							<p class="why-feature-key">Tooling</p>
-							<h3>VS Code knows WC3</h3>
-							<p>Get diagnostics, completion, native docs, model and texture previews, MPQ browsing, build, and run on Windows, Linux, or macOS.</p>
+							<h3>Use VS Code or the command line</h3>
+							<p>Preview models and textures in VS Code. Build, run and test your map with Grill on Windows, Linux or macOS.</p>
 							<img class="why-feature-shot" src="/assets/images/news/model_viewer.png" alt="Wurst VS Code model preview">
 						</div>
 					</article>
+					<aside class="why-feature" id="mapmaking-resources">
+						<p class="why-feature-key">Useful links</p>
+						<h3>Mapmaking resources</h3>
+						{% include mapmaking-resources.html %}
+					</aside>
 				</div>
 			</div>
 

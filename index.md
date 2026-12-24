@@ -4,7 +4,7 @@ title: Home
 image: /assets/images/wurst_icon64.png
 heading: Get started using Wurst.
 
-description: Modern Warcraft 3 modding toolchain
+description: Build Warcraft III maps for classic patches and Reforged. Write Wurst by hand or with an AI coding agent and compile to Jass or Lua.
 
 redirect_from:
   - /WurstScript/
