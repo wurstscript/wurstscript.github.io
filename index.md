@@ -4,7 +4,7 @@ title: Home
 image: /assets/images/wurst_icon64.png
 heading: Get started using Wurst.
 
-description: Build Warcraft III maps for classic patches and Reforged. Write Wurst by hand or with an AI coding agent and compile to Jass or Lua.
+description: Build Warcraft III maps with WurstScript, an open-source toolkit for classic patches and Reforged. Work in VS Code or from the command line with optional AI assistance.
 
 redirect_from:
   - /WurstScript/
