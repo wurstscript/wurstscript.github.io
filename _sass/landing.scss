@@ -103,12 +103,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
+    flex-shrink: 0;
+    width: min(30%, 260px);
+    gap: 8px;
 
-  img {
-    margin-right: 32px;
-    max-width: min(100%, 420px);
-    height: auto;
+    img {
+      width: 100%;
+      height: auto;
+    }
   }
 
   .name {
@@ -549,8 +551,8 @@
     aspect-ratio: 16 / 9;
   }
 
-  .greeting img {
-    margin-right: 0;
+  .greeting .img-container {
+    width: min(60%, 210px);
   }
 
   .doc-header-container {
