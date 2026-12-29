@@ -1048,7 +1048,7 @@ init
 
 #### Choosing a collection
 
-For appending, indexing and scanning, start with [ArrayList](/stdlib/ref/data/ArrayList/ArrayList.html) if your [library branch](#collections-on-older-patches) provides it. It uses new generics and stores elements directly. Indexing starts at 0. The loop below also works for an empty list because the upper bound is then −1.
+For appending, indexing and scanning, start with [ArrayList](/stdlib/ref/data/ArrayList/ArrayList.html) if your [installed library](#collections-on-older-patches) provides it. It uses new generics and stores elements directly. Indexing starts at 0. The loop below also works for an empty list because the upper bound is then −1.
 
 ```wurst
 import ArrayList
@@ -1071,14 +1071,16 @@ Destroy collections you own when finished. If they contain references to objects
 
 #### Collections on older patches
 
-You can use `<T:>` in your own declarations even on older Jass targets. The collections you can import depend on the WurstStdlib2 dependency in `wurst.build`. Check that dependency first if an import fails.
+You can use `<T:>` in your own declarations even on older Jass targets. Keep the WurstStdlib2 branch in `wurst.build` matched to your game patch. Switching branches just to get a collection can introduce natives your game lacks.
 
-| Library branch | List for a sequential scan | Map with integer keys |
+For projects using `pre1.24` or `pre1.29`, check the installed library revision. If an import fails, look for the package under `_build/dependencies/`. Older revisions can lack one or both collections.
+
+| Task | When available | Fallback for older revisions |
 | --- | --- | --- |
-| `master` or `v2.0` | `ArrayList<int>` with an index loop | `IntMap<int>` |
-| `pre1.29` or `pre1.24` | `LinkedList<int>` with [`for ... in`](#linkedlist-iterator) | `HashMap<int, int>` |
+| Scan a list | `ArrayList<int>` with an index loop | `LinkedList<int>` with [`for ... in`](#linkedlist-iterator) |
+| Look up a value by integer key | `IntMap<int>` | `HashMap<int, int>` |
 
-The older branches lack `ArrayList` and `IntMap`. Keep the library matched to your game patch. Switching to a newer branch can introduce natives your game lacks. For a build-time lookup table, the [migration example](#compiletime-migration) shows both versions.
+On Jass, each element type shares `JASS_MAX_ARRAY_SIZE` slots across all its lists. For example, on 1.26a the limit is 8,192 slots. An `IntMap<int>` uses two integer lists, so both count toward the same limit. The [compile-time lookup table](#compiletime-migration) shows both map implementations.
 
 ### New Generics (`T:`)
 
@@ -1906,7 +1908,7 @@ init
     print(getDamage(50))      // 2500
 ```
 
-On `pre1.29` or `pre1.24`, replace `import IntMap` and the declaration of `damageTable` with the following lines. The rest of the example stays the same.
+If your [installed library](#collections-on-older-patches) lacks `IntMap`, replace `import IntMap` and the declaration of `damageTable` with the following lines. The rest of the example stays the same.
 
 ```wurst
 import Annotations
